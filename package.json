@@ -5,8 +5,7 @@
 	},
 	"dependencies": {
 		"@csstools/postcss-sass": "^5.1.1",
-		"@web-app-class-maps/postcss-plugins": "link:@web-app-class-maps/postcss-plugins",
-		"@web-app-class-maps/scripts": "link:@web-app-class-maps/scripts",
+		"web-app-class-maps": "github:ricewind012/web-app-class-maps",
 		"postcss-cli": "^11.0.0",
 		"postcss-functions": "^4.0.2",
 		"postcss-scss": "^4.0.9"

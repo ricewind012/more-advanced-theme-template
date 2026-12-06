@@ -5,7 +5,7 @@ import postcssSassPlugin from "@csstools/postcss-sass";
 import {
 	appendImportantPlugin,
 	selectorReplacementPlugin,
-} from "@web-app-class-maps/postcss-plugins";
+} from "web-app-class-maps/postcss-plugins";
 
 const result = fs.readFileSync("steam_version").toString();
 const getSteamVersion = () => `"${result}"`;

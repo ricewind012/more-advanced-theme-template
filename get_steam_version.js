@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { connection, runWithResult } from "@web-app-class-maps/scripts";
+import { connection, runWithResult } from "web-app-class-maps/scripts";
 
 // This needs an app argument just like @web-app-class-maps/scripts for the
 // connection import to work correctly.
