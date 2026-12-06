@@ -1,6 +1,6 @@
 # A more advanced theme template
 
-This uses a class map, more info on how it works [here][web-app-class-maps].
+This uses a class map from [this][web-app-class-maps] package.
 
 ## Example
 

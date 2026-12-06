@@ -28,10 +28,6 @@ export default {
 		}),
 		selectorReplacementPlugin({
 			ignore: ["steam/client/library"],
-			// ignore: (filePath) => {
-			// 	filePath = path.relative("src", filePath);
-			// 	return filePath.startsWith("steam/client/library");
-			// },
 		}),
 	],
 };
