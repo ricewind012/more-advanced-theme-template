@@ -1,18 +1,11 @@
 import fs from "node:fs";
-import yargs from "yargs";
 import postcssFunctions from "postcss-functions";
 import postcssSassParser from "postcss-scss";
 import postcssSassPlugin from "@csstools/postcss-sass";
 import {
 	appendImportantPlugin,
-	selectorReplacerPlugin,
-} from "steam-theming-utils/postcss-plugins";
-
-const { argv } = yargs(process.argv);
-
-// Recreate the CSS output directory
-fs.rmSync(argv.dir, { recursive: true, force: true });
-fs.mkdirSync(argv.dir);
+	selectorReplacementPlugin,
+} from "@web-app-class-maps/postcss-plugins";
 
 const result = fs.readFileSync("steam_version").toString();
 const getSteamVersion = () => `"${result}"`;
@@ -33,6 +26,8 @@ export default {
 		appendImportantPlugin({
 			filter: [/^:root/],
 		}),
-		selectorReplacerPlugin(),
+		selectorReplacementPlugin({
+			ignore: ["steam/client/library"],
+		}),
 	],
 };
