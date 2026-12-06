@@ -1,4 +1,4 @@
-import fs from "node:fs";
+import { writeFile } from "node:fs/promises";
 import { connection, runWithResult } from "web-app-class-maps/scripts";
 
 // This needs an app argument just like @web-app-class-maps/scripts for the
@@ -11,5 +11,5 @@ async function getSteamVersion() {
 
 // This is here since postcss-cli hangs because of cdp
 const result = await runWithResult(getSteamVersion);
-fs.writeFileSync("steam_version", result.toString());
+await writeFile("steam-version", result.toString());
 await connection.close();

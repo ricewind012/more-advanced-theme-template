@@ -1,5 +1,8 @@
 {
+	"name": "more-advanced-theme-template",
+	"version": "1.0.0",
 	"type": "module",
+	"private": true,
 	"scripts": {
 		"build": "bun get_steam_version steam && postcss --verbose src --base src --dir dist --ext css"
 	},

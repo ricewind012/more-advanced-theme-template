@@ -1,4 +1,4 @@
-import fs from "node:fs";
+import { readFile } from "node:fs/promises";
 import postcssFunctions from "postcss-functions";
 import postcssSassParser from "postcss-scss";
 import postcssSassPlugin from "@csstools/postcss-sass";
@@ -7,8 +7,12 @@ import {
 	selectorReplacementPlugin,
 } from "web-app-class-maps/postcss-plugins";
 
-const result = fs.readFileSync("steam_version").toString();
+const result = await readFile("steam_version", "utf8");
 const getSteamVersion = () => `"${result}"`;
+
+const functions = {
+	"steam-version": getSteamVersion,
+};
 
 /** @type {import("postcss-load-config").Config} */
 export default {
@@ -18,11 +22,7 @@ export default {
 		postcssSassPlugin({
 			silenceDeprecations: ["legacy-js-api"],
 		}),
-		postcssFunctions({
-			functions: {
-				"steam-version": getSteamVersion,
-			},
-		}),
+		postcssFunctions({ functions }),
 		appendImportantPlugin({
 			filter: [/^:root/],
 		}),

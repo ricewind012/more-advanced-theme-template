@@ -33,7 +33,7 @@ This example resides in the `src` directory. The files whose class names will be
 $ bun i
 
 # See the readable versions of classes
-$ bunx @web-app-class-maps/scripts make-readable-classes
+$ bunx web-app-class-maps make-readable-classes
 
 # ...and build!
 $ bun run build
